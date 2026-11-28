@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Haus &amp; Hold</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='%234a9de0' d='M20 50h28a12 12 0 0 0 1-24 16 16 0 0 0-30-4A13 13 0 0 0 20 50z'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Drifting background clouds (pure decoration) -->
+  <div class="sky" aria-hidden="true">
+    <span class="cloud c1"></span><span class="cloud c2"></span>
+    <span class="cloud c3"></span><span class="cloud c4"></span>
+    <span class="cloud c5"></span>
+  </div>
+
+  <!-- Top bar: hidden on the login screen -->
+  <header class="topbar" id="topbar" hidden>
+    <a class="brand" id="brand" href="./">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 50h28a12 12 0 0 0 1-24 16 16 0 0 0-30-4A13 13 0 0 0 20 50z"/></svg>
+      <span id="site-title">Haus &amp; Hold</span>
+    </a>
+    <nav class="tabs" id="tabs">
+      <button data-view="search">Find cards</button>
+      <button data-view="wishlist">My wishlist <span class="count" id="wish-count"></span></button>
+    </nav>
+    <div class="account" id="account"></div>
+  </header>
+
+  <main id="app">
+    <p class="loading">Floating up…</p>
+  </main>
+
+  <!-- One reusable pop-up window -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button class="modal-x" data-close aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
